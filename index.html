@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Highway Vehicle Speed Monitoring System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🚗 Highway Vehicle Speed Monitoring System</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="file"
+               name="vehicleFile"
+               accept=".csv">
+
+        <button type="submit"
+                name="action"
+                value="display">
+            Display File Data
+        </button>
+
+        <button type="submit"
+                name="action"
+                value="analyze">
+            Upload and Analyze
+        </button>
+
+    </form>
+
+    {% if vehicles %}
+
+    <div class="card">
+
+        <h2>Uploaded Vehicle Data</h2>
+
+        <table>
+
+            <tr>
+                <th>Vehicle Number</th>
+                <th>Speed (km/h)</th>
+            </tr>
+
+            {% for v in vehicles %}
+            <tr>
+                <td>{{ v.car }}</td>
+                <td>{{ v.speed }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    {% endif %}
+
+    {% if bubble_result %}
+
+    <div class="card">
+
+        <h2>Bubble Sort Result</h2>
+
+        <table>
+
+            <tr>
+                <th>Vehicle Number</th>
+                <th>Speed (km/h)</th>
+            </tr>
+
+            {% for v in bubble_result %}
+            <tr>
+                <td>{{ v.car }}</td>
+                <td>{{ v.speed }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <p><b>Time Complexity:</b> O(n²)</p>
+        <p><b>Execution Time:</b> {{ bubble_time }} ms</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Merge Sort Result</h2>
+
+        <table>
+
+            <tr>
+                <th>Vehicle Number</th>
+                <th>Speed (km/h)</th>
+            </tr>
+
+            {% for v in merge_result %}
+            <tr>
+                <td>{{ v.car }}</td>
+                <td>{{ v.speed }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <p><b>Time Complexity:</b> O(n log n)</p>
+        <p><b>Execution Time:</b> {{ merge_time }} ms</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🚨 Challan Report</h2>
+
+        {% if challans %}
+
+            {% for c in challans %}
+
+            <div class="violation">
+
+                <p><b>Vehicle Number:</b> {{ c.car }}</p>
+                <p><b>Speed:</b> {{ c.speed }} km/h</p>
+                <p><b>Status:</b> Challan Sent Successfully</p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <h3>✅ No Violations Found</h3>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
